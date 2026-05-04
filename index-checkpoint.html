@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart Product Recommender</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 80px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+            color: #444;
+        }
+
+        p {
+            color: #777;
+            margin-bottom: 20px;
+        }
+
+        select, button {
+            width: 80%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            font-size: 16px;
+        }
+
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #5a67d8;
+        }
+
+        .results {
+            margin-top: 20px;
+        }
+
+        .item {
+            background: #f7f7f7;
+            margin: 8px 0;
+            padding: 10px;
+            border-radius: 8px;
+            transition: 0.2s;
+        }
+
+        .item:hover {
+            background: #e2e8f0;
+            transform: scale(1.02);
+        }
+
+        footer {
+            margin-top: 20px;
+            font-size: 12px;
+            color: #aaa;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🛒 Smart Product Recommender</h1>
+    <p>Select a product to get personalized recommendations</p>
+
+    <form method="POST">
+        <select name="item_id">
+            {% for item in items %}
+                <option value="{{item}}">Product ID: {{item}}</option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">🔍 Recommend</button>
+    </form>
+
+    {% if recommendations %}
+    <div class="results">
+        <h3>✨ Recommended Products</h3>
+        {% for item in recommendations %}
+            <div class="item">Product ID: {{ item }}</div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <footer>
+        Hybrid Recommendation System • AI Project
+    </footer>
+</div>
+
+</body>
+</html>
